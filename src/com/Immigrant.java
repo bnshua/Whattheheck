@@ -1,0 +1,56 @@
+package com;
+import java.util.Random;
+
+
+ 
+public class Immigrant extends Person {
+  
+    private String visaType;
+    private boolean hasJob;
+    private boolean speaksEnglish;
+
+ 
+    public Immigrant(String name, String country, int yearsInUS, boolean criminalRecord, 
+                     String visaType, boolean hasJob, boolean speaksEnglish) {
+        super(name, country, yearsInUS, criminalRecord);
+        this.visaType = visaType;
+        this.hasJob = hasJob;
+        this.speaksEnglish = speaksEnglish;
+    }
+
+    public String calculateLegalStatus() {
+        if (visaType.equalsIgnoreCase("None")) {
+            if (yearsInUS > 5 && speaksEnglish) {
+                return "Eligible for Green Card Application";
+            } else {
+                return "Illegal Resident";
+            }
+        } else if (visaType.equalsIgnoreCase("Student") && yearsInUS > 6) {
+            return "Visa Expired";
+        } else if (visaType.equalsIgnoreCase("Work") && !hasJob) {
+            return "Work Visa Invalid";
+        } else {
+            return "Legal Resident";
+        }
+    }
+
+
+    public double calculateDeportationRisk() {
+        Random rand = new Random();
+        double baseRisk = super.getRiskFactor();
+        double randomFactor = rand.nextDouble() * 20; 
+        double englishBonus = speaksEnglish ? -10 : 10;
+        double jobBonus = hasJob ? -15 : 5;
+
+        double totalRisk = Math.max(0, Math.min(100, baseRisk + randomFactor + englishBonus + jobBonus));
+        return totalRisk;
+    }
+
+    
+    public String toString() {
+        return super.toString() +
+               "\nVisa Type: " + visaType +
+               "\nHas Job: " + (hasJob ? "Yes" : "No") +
+               "\nSpeaks English: " + (speaksEnglish ? "Yes" : "No");
+    }
+}

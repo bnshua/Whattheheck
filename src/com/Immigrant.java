@@ -1,6 +1,6 @@
 package com;
 import java.util.Random;
-
+//subclass because it extends person
 
  
 public class Immigrant extends Person {

@@ -1,4 +1,5 @@
-//This is for educational purposes and is SOLELY to show the inhumanity of ICE. 
+//This is for educational purposes and was randomly picked
+//this is my main class
 
 package com;
 import java.util.Scanner;

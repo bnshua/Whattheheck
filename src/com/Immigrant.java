@@ -9,7 +9,8 @@ public class Immigrant extends Person {
     private boolean hasJob;
     private boolean speaksEnglish;
 
- 
+ //this is my constructor
+ //it calls super to set base info for person. it sets visaType, hasJob, and speaksEnglish. this will help you understand your overall immigration profile and understand your likelihood of a cititzen acceptance. (again this is not about immigration deportation itself, but about citizen acceptance rate.)
     public Immigrant(String name, String country, int yearsInUS, boolean criminalRecord, 
                      String visaType, boolean hasJob, boolean speaksEnglish) {
         super(name, country, yearsInUS, criminalRecord);
@@ -18,6 +19,8 @@ public class Immigrant extends Person {
         this.speaksEnglish = speaksEnglish;
     }
 
+//method that uses if/else that checks on visaType, yearsInUS, speaksEnglish, hasJob and then it will return one of the strings (ex:  "Elligible for greeen card application.")
+  
     public String calculateLegalStatus() {
         if (visaType.equalsIgnoreCase("None")) {
             if (yearsInUS > 5 && speaksEnglish) {

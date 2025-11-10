@@ -6,6 +6,7 @@ public class Person {
     protected int yearsInUS;
     protected boolean criminalRecord;
 
+//constructor it assigns values to name, country, yearsInUS, criminalRecord
     public Person(String name, String country, int yearsInUS, boolean criminalRecord) {
         this.name = name;
         this.country = country;
@@ -13,6 +14,7 @@ public class Person {
         this.criminalRecord = criminalRecord;
     }
 
+//method this calculates a risk factor. it starts with a base of 10, since citizenships are hard to obtain in america, and the other things vary your chances at getting a citizenship
     public double getRiskFactor() {
         double risk = 10;
         if (yearsInUS < 2) risk += 20;
